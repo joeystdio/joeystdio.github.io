@@ -218,7 +218,6 @@ a:hover{color:var(--signal)}
 .flaps{display:flex;gap:var(--gap)}
 .b-dst,.b-st{font-family:var(--mono);font-weight:600;font-size:clamp(.875rem, 1.35vw, 1.0625rem);line-height:1.2;text-transform:uppercase;letter-spacing:.06em}
 .b-st{color:var(--muted);text-align:right}
-.b-next .b-dst,.b-next .b-st{color:var(--signal)}
 
 /* ---------- Sections ---------- */
 .sec{padding-bottom:clamp(80px, 11vw, 152px)}
@@ -422,14 +421,13 @@ details[open] .tog::before{content:"\2212"}
     <p class="intro"><span class="lead">Curious about everything.</span> Years of production code haven’t cured it. New languages, new stacks, new tools: I want to try all of it. With AI in the toolbox, an idea on Friday can be a full SaaS app by Monday. Think of it as a box of chocolates: you never know what I’ll build next.</p>
 
     <div class="board" id="board">
-      <p class="vh">Departures board. Loqi to the App Store: departed. QFD to a friend’s bar: departed. Envy to Homebrew: departed. Next: destination unknown, boarding.</p>
+      <p class="vh">Departures board. Loqi to the App Store: departed. QFD to a friend’s bar: departed. Envy to Homebrew: departed.</p>
       <div aria-hidden="true">
         <div class="b-top"><span>Departures</span><span class="b-clock">Bangkok <span id="clock">UTC+7</span></span></div>
         <div class="b-row b-head"><span>Project</span><span>Destination</span><span>Status</span></div>
         <div class="b-row"><span class="flaps" data-flaps="r1"><span class="cell">L</span><span class="cell">O</span><span class="cell">Q</span><span class="cell">I</span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></span><span class="b-dst">App Store</span><span class="b-st">Departed</span></div>
         <div class="b-row"><span class="flaps" data-flaps="r2"><span class="cell">Q</span><span class="cell">F</span><span class="cell">D</span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></span><span class="b-dst">A friend’s bar</span><span class="b-st">Departed</span></div>
         <div class="b-row"><span class="flaps" data-flaps="r3"><span class="cell">E</span><span class="cell">N</span><span class="cell">V</span><span class="cell">Y</span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></span><span class="b-dst">Homebrew</span><span class="b-st">Departed</span></div>
-        <div class="b-row b-next"><span class="flaps" data-flaps="r4"><span class="cell q">?</span><span class="cell"></span><span class="cell q">?</span><span class="cell"></span><span class="cell q">?</span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></span><span class="b-dst">? ? ?</span><span class="b-st">Boarding</span></div>
       </div>
     </div>
     <script>
@@ -443,7 +441,7 @@ details[open] .tog::before{content:"\2212"}
       var DRUM = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ?';
       var MAX_FLIPS = 6, FLIP_MS = 72, STAGGER = 28;
       var groups = {};
-      var FINAL = { r1: 'LOQI', r2: 'QFD', r3: 'ENVY', r4: '? ? ?' };
+      var FINAL = { r1: 'LOQI', r2: 'QFD', r3: 'ENVY' };
 
       function half(cls) {
         var h = document.createElement('span'); h.className = 'h ' + cls;
@@ -519,7 +517,7 @@ details[open] .tog::before{content:"\2212"}
       var started = false;
       function start() {
         if (started) return; started = true;
-        Promise.all(['r1', 'r2', 'r3', 'r4'].map(function (k, i) { return show(k, FINAL[k], i * 260); }))
+        Promise.all(['r1', 'r2', 'r3'].map(function (k, i) { return show(k, FINAL[k], i * 260); }))
           .catch(finish);
       }
       window.addEventListener('beforeprint', function () { started = halted = true; finish(); });
