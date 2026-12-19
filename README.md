@@ -1,6 +1,6 @@
 # joeystdio.github.io
 
-Personal site & portfolio of **Joey Stevense** ([@joeystdio](https://github.com/joeystdio)) — lead software engineer building agentic AI that ships.
+Personal site & portfolio of **Joey Stevense** ([@joeystdio](https://github.com/joeystdio)) — lead software engineer building agentic AI.
 
 Static single-file site (`index.html`), no build step. Hosted with GitHub Pages.
 
